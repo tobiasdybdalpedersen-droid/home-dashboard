@@ -3,573 +3,479 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080e1a">
-<title>Home Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mit Dashboard</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: white;
-  background:
-    radial-gradient(ellipse at top, #19345c, transparent 55%),
-    #080e1a;
-  padding: 25px;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  background:#101522;
+  color:#fff;
+  font-family:Arial,sans-serif;
 }
-
-.container {
-  max-width: 1000px;
-  margin: auto;
+header{
+  text-align:center;
+  padding:20px;
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
-  gap: 12px;
+h1{font-size:32px;margin:5px}
+#clock{font-size:42px;font-weight:bold}
+#date{color:#aab5ca;margin-top:8px}
+.container{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
 }
-
-h1 { font-size: 27px; margin: 0; }
-
-.subtitle {
-  color: #9eafc9;
-  margin-top: 7px;
+.card{
+  background:#1b2435;
+  border:1px solid #303d55;
+  border-radius:17px;
+  padding:20px;
+  min-width:0;
 }
-
-.status {
-  color: #68e6a3;
-  font-size: 13px;
+.card h2{margin-top:0;font-size:20px}
+.big{font-size:34px;font-weight:bold}
+.muted{color:#aab5ca}
+button{
+  background:#4d8cff;
+  color:white;
+  border:0;
+  padding:11px 15px;
+  border-radius:9px;
+  cursor:pointer;
+  margin-top:8px;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+button:hover{background:#3474e5}
+input{
+  background:#111a29;
+  color:white;
+  border:1px solid #3c4b65;
+  padding:11px;
+  border-radius:8px;
+  width:100%;
+  margin:5px 0;
 }
-
-.card {
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 22px;
-  padding: 25px;
-  box-shadow: 0 15px 40px #0003;
+.event,.news,.world{
+  padding:12px;
+  margin-top:10px;
+  background:#263249;
+  border-radius:10px;
 }
-
-.wide { grid-column: span 2; }
-
-.label {
-  color: #a7b7d1;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
+.event button{float:right;margin:0;padding:6px 9px}
+.weather-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:15px;
 }
-
-.time {
-  font-size: clamp(48px, 10vw, 85px);
-  font-weight: bold;
-  margin: 15px 0;
-  letter-spacing: -3px;
-  font-variant-numeric: tabular-nums;
+.weather-box{
+  background:#263249;
+  padding:13px;
+  border-radius:10px;
 }
-
-.date { color: #a7b7d1; }
-
-.temperature {
-  font-size: 65px;
-  font-weight: bold;
-  margin: 12px 0;
+.forecast{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  margin-top:15px;
 }
-
-.weather-icon { font-size: 45px; }
-
-.details {
-  display: flex;
-  gap: 30px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-  color: #c3cee0;
+.forecast-day{
+  background:#263249;
+  border-radius:10px;
+  padding:12px;
+  min-width:105px;
+  text-align:center;
 }
-
-.detail strong {
-  display: block;
-  color: white;
-  font-size: 19px;
-  margin-top: 7px;
-}
-
-button {
-  background: #3478f6;
-  color: white;
-  border: 0;
-  padding: 12px 20px;
-  border-radius: 12px;
-  cursor: pointer;
-  margin-top: 20px;
-  font-size: 14px;
-}
-
-button:hover { background: #5590ff; }
-
-.forecast-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.forecast-day {
-  background: rgba(255,255,255,.06);
-  padding: 14px 5px;
-  border-radius: 14px;
-  text-align: center;
-  min-width: 0;
-}
-
-.forecast-day .icon {
-  font-size: 28px;
-  margin: 12px 0;
-}
-
-.forecast-day .description {
-  font-size: 11px;
-  color: #a7b7d1;
-  min-height: 27px;
-}
-
-.forecast-day .temps {
-  font-size: 13px;
-  margin-top: 10px;
-}
-
-.forecast-day .rain {
-  font-size: 11px;
-  color: #8ebcff;
-  margin-top: 8px;
-}
-
-.solar-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.solar-item {
-  background: rgba(255,255,255,.06);
-  border-radius: 16px;
-  padding: 18px 10px;
-  text-align: center;
-}
-
-.solar-icon {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.solar-value {
-  font-size: 23px;
-  font-weight: bold;
-  margin-top: 8px;
-}
-
-.solar-caption {
-  font-size: 12px;
-  color: #a7b7d1;
-}
-
-.day-status {
-  margin-top: 18px;
-  color: #c3cee0;
-  text-align: center;
-}
-
-footer {
-  text-align: center;
-  color: #7789a5;
-  margin-top: 30px;
-  font-size: 12px;
-}
-
-@media(max-width: 700px) {
-  body { padding: 16px; }
-  .grid { grid-template-columns: 1fr; }
-  .wide { grid-column: span 1; }
-  .forecast-grid { grid-template-columns: repeat(2, 1fr); }
-  .details { gap: 20px; }
-  .solar-grid { grid-template-columns: 1fr; }
-}
+.world span{float:right;font-weight:bold}
+audio{width:100%;margin-top:15px}
+footer{text-align:center;color:#8492aa;padding:30px}
 </style>
 </head>
 
 <body>
-<div class="container">
 
 <header>
-  <div>
-    <h1>🏠 Home Dashboard</h1>
-    <div class="subtitle">Dit hjem på ét sted</div>
-  </div>
-  <div class="status">● ONLINE</div>
+  <h1>Mit Dashboard</h1>
+  <div id="clock">00:00:00</div>
+  <div id="date"></div>
+  <p class="muted">Velkommen til dit dashboard</p>
 </header>
 
-<div class="grid">
+<main class="container">
 
-  <!-- CLOCK -->
-  <section class="card wide">
-    <div class="label">🕒 Lokal tid</div>
-    <div class="time" id="clock">--:--:--</div>
-    <div class="date" id="date">Indlæser dato...</div>
-  </section>
+  <section class="card">
+    <h2>🌤️ Vejret i Hammel</h2>
+    <div id="weatherStatus" class="muted">Henter vejret...</div>
+    <div class="big" id="temperature">--°C</div>
+    <div id="weatherDescription" class="muted">Indlæser...</div>
 
-  <!-- CURRENT WEATHER -->
-  <section class="card wide">
-    <div class="label">🌤️ Vejret i Hammel</div>
-
-    <div class="weather-icon" id="weatherIcon">⏳</div>
-    <div class="temperature" id="temperature">--°C</div>
-    <div id="weatherText">Henter vejr...</div>
-
-    <div class="details">
-      <div class="detail">
-        💧 Luftfugtighed
-        <strong id="humidity">--%</strong>
-      </div>
-
-      <div class="detail">
-        🌬️ Vind
-        <strong id="wind">-- km/t</strong>
-      </div>
-
-      <div class="detail">
-        🌡️ Føles som
+    <div class="weather-grid">
+      <div class="weather-box">
+        <div class="muted">Føles som</div>
         <strong id="feels">--°C</strong>
       </div>
+      <div class="weather-box">
+        <div class="muted">Luftfugtighed</div>
+        <strong id="humidity">--%</strong>
+      </div>
+      <div class="weather-box">
+        <div class="muted">Vind</div>
+        <strong id="wind">-- km/t</strong>
+      </div>
+      <div class="weather-box">
+        <div class="muted">Solopgang</div>
+        <strong id="sunrise">--:--</strong>
+      </div>
+      <div class="weather-box">
+        <div class="muted">Solnedgang</div>
+        <strong id="sunset">--:--</strong>
+      </div>
+      <div class="weather-box">
+        <div class="muted">Dagslys</div>
+        <strong id="daylight">--</strong>
+      </div>
     </div>
 
-    <button onclick="refreshAll()">↻ Opdater alt</button>
-    <div class="subtitle" id="updated" style="margin-top:12px">
-      Venter på vejrdata...
-    </div>
+    <h3>7-dages vejrudsigt</h3>
+    <div class="forecast" id="forecast">Henter...</div>
   </section>
 
-  <!-- DATE -->
   <section class="card">
-    <div class="label">📅 Dato</div>
-    <div id="day" style="font-size:25px;margin-top:15px">--</div>
+    <h2>📅 Kalender</h2>
+    <p class="muted">Tilføj dine egne begivenheder.</p>
+    <input type="text" id="eventName" placeholder="Hvad skal du?">
+    <input type="date" id="eventDate">
+    <button onclick="addEvent()">Tilføj begivenhed</button>
+    <div id="events"></div>
   </section>
 
-  <!-- LOCATION -->
   <section class="card">
-    <div class="label">📍 Placering</div>
-    <div style="font-size:25px;margin-top:15px">Hammel</div>
-    <div class="subtitle">Danmark 🇩🇰</div>
+    <h2>📰 Danske nyheder</h2>
+    <p class="muted">Seneste nyheder fra DR.</p>
+    <div id="newsList">Henter nyheder...</div>
+    <button onclick="loadNews()">Opdater nyheder</button>
   </section>
 
-  <!-- SUNRISE AND SUNSET -->
-  <section class="card wide">
-    <div class="label">☀️ Solopgang og solnedgang</div>
-
-    <div class="solar-grid">
-
-      <div class="solar-item">
-        <div class="solar-icon">🌅</div>
-        <div class="solar-caption">Solopgang</div>
-        <div class="solar-value" id="sunrise">--:--</div>
-      </div>
-
-      <div class="solar-item">
-        <div class="solar-icon">🌇</div>
-        <div class="solar-caption">Solnedgang</div>
-        <div class="solar-value" id="sunset">--:--</div>
-      </div>
-
-      <div class="solar-item">
-        <div class="solar-icon">☀️</div>
-        <div class="solar-caption">Dagslængde</div>
-        <div class="solar-value" id="daylight">--</div>
-      </div>
-
-    </div>
-
-    <div class="day-status" id="dayStatus">
-      Henter soldata...
-    </div>
+  <section class="card">
+    <h2>🎵 Musikafspiller</h2>
+    <p class="muted">Vælg en musikfil fra din enhed.</p>
+    <input type="file" id="musicFile" accept="audio/*">
+    <div id="musicName" class="muted">Ingen musik valgt</div>
+    <audio id="audioPlayer" controls></audio>
+    <button onclick="document.getElementById('musicFile').click()">Vælg musik</button>
   </section>
 
-  <!-- 7 DAY FORECAST -->
-  <section class="card wide">
-    <div class="label">📅 Vejrudsigt – 7 dage</div>
-    <div class="forecast-grid" id="forecast">
-      Henter vejrudsigt...
-    </div>
+  <section class="card">
+    <h2>🌍 Verdensur</h2>
+    <div class="world">🇩🇰 Danmark <span id="denmark">--:--:--</span></div>
+    <div class="world">🇺🇸 New York <span id="newyork">--:--:--</span></div>
+    <div class="world">🇯🇵 Japan <span id="japan">--:--:--</span></div>
+    <div class="world">🇬🇧 London <span id="london">--:--:--</span></div>
   </section>
 
-</div>
+</main>
 
 <footer>
-  Home Dashboard · Hammel 🇩🇰 · Open-Meteo
+  Mit Dashboard · Vejr for Hammel
 </footer>
 
-</div>
-
 <script>
-
-// HAMMEL COORDINATES
-
+const TIMEZONE = "Europe/Copenhagen";
 const LAT = 56.257;
 const LON = 9.863;
-const TIMEZONE = "Europe/Copenhagen";
 
-// CLOCK
-
-function updateClock() {
+// UR OG DATO
+function updateClock(){
   const now = new Date();
 
   document.getElementById("clock").textContent =
-    now.toLocaleTimeString("da-DK", {
-      timeZone: TIMEZONE
-    });
+    new Intl.DateTimeFormat("da-DK",{
+      timeZone:TIMEZONE,
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit"
+    }).format(now);
 
   document.getElementById("date").textContent =
-    now.toLocaleDateString("da-DK", {
-      timeZone: TIMEZONE,
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-
-  document.getElementById("day").textContent =
-    now.toLocaleDateString("da-DK", {
-      timeZone: TIMEZONE,
-      weekday: "long"
-    });
+    new Intl.DateTimeFormat("da-DK",{
+      timeZone:TIMEZONE,
+      weekday:"long",
+      day:"numeric",
+      month:"long",
+      year:"numeric"
+    }).format(now);
 }
+updateClock();
+setInterval(updateClock,1000);
 
-// WEATHER DESCRIPTIONS
+// VERDENSUR
+function updateWorldClock(){
+  const clocks = [
+    ["denmark","Europe/Copenhagen"],
+    ["newyork","America/New_York"],
+    ["japan","Asia/Tokyo"],
+    ["london","Europe/London"]
+  ];
 
-function weatherInfo(code) {
-  if (code === 0) return ["☀️", "Klart vejr"];
-  if (code <= 2) return ["🌤️", "Delvist skyet"];
-  if (code === 3) return ["☁️", "Overskyet"];
-  if (code <= 48) return ["🌫️", "Tåge"];
-  if (code <= 57) return ["🌦️", "Støvregn"];
-  if (code <= 67) return ["🌧️", "Regn"];
-  if (code <= 77) return ["❄️", "Sne"];
-  if (code <= 82) return ["🌦️", "Regnbyger"];
-  if (code <= 86) return ["🌨️", "Snebyger"];
-  if (code >= 95) return ["⛈️", "Tordenvejr"];
-  return ["🌤️", "Ukendt vejr"];
-}
-
-// TIME FORMAT
-
-function formatTime(value) {
-  if (!value) return "--:--";
-
-  const date = new Date(value);
-
-  return date.toLocaleTimeString("da-DK", {
-    timeZone: TIMEZONE,
-    hour: "2-digit",
-    minute: "2-digit"
+  clocks.forEach(([id,zone])=>{
+    document.getElementById(id).textContent =
+      new Intl.DateTimeFormat("da-DK",{
+        timeZone:zone,
+        hour:"2-digit",
+        minute:"2-digit",
+        second:"2-digit"
+      }).format(new Date());
   });
 }
+updateWorldClock();
+setInterval(updateWorldClock,1000);
 
-// DAYLIGHT FORMAT
+// VEJR
+const weatherCodes = {
+  0:"Klart vejr ☀️",
+  1:"Overvejende klart 🌤️",
+  2:"Delvist skyet ⛅",
+  3:"Overskyet ☁️",
+  45:"Tåge 🌫️",
+  48:"Rimtåge 🌫️",
+  51:"Let støvregn 🌦️",
+  53:"Støvregn 🌦️",
+  55:"Kraftig støvregn 🌧️",
+  61:"Let regn 🌧️",
+  63:"Regn 🌧️",
+  65:"Kraftig regn 🌧️",
+  71:"Let sne ❄️",
+  73:"Sne ❄️",
+  75:"Kraftig sne ❄️",
+  80:"Regnbyger 🌦️",
+  81:"Regnbyger 🌧️",
+  82:"Kraftige regnbyger 🌧️",
+  95:"Tordenvejr ⛈️",
+  96:"Torden og hagl ⛈️",
+  99:"Kraftigt tordenvejr ⛈️"
+};
 
-function formatDuration(seconds) {
-  const totalMinutes = Math.round(seconds / 60);
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
+async function loadWeather(){
+  const status = document.getElementById("weatherStatus");
 
-  return hours + " t " + minutes + " min";
-}
+  try{
+    const url =
+      "https://api.open-meteo.com/v1/forecast"+
+      "?latitude="+LAT+
+      "&longitude="+LON+
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m"+
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset"+
+      "&timezone=Europe%2FCopenhagen&forecast_days=7";
 
-// CURRENT WEATHER
-
-async function getWeather() {
-  const updated = document.getElementById("updated");
-
-  updated.textContent = "Henter vejrdata...";
-
-  const url =
-    "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=" + LAT +
-    "&longitude=" + LON +
-    "&current=temperature_2m,relative_humidity_2m," +
-    "apparent_temperature,weather_code,wind_speed_10m,is_day" +
-    "&timezone=Europe%2FCopenhagen";
-
-  try {
     const response = await fetch(url);
-
-    if (!response.ok) throw new Error("Weather error");
+    if(!response.ok) throw new Error("Vejrdata kunne ikke hentes");
 
     const data = await response.json();
-    const weather = data.current;
-    const info = weatherInfo(weather.weather_code);
-
-    document.getElementById("temperature").textContent =
-      Math.round(weather.temperature_2m) + "°C";
-
-    document.getElementById("weatherIcon").textContent =
-      info[0];
-
-    document.getElementById("weatherText").textContent =
-      info[1];
-
-    document.getElementById("humidity").textContent =
-      weather.relative_humidity_2m + "%";
-
-    document.getElementById("wind").textContent =
-      weather.wind_speed_10m + " km/t";
-
-    document.getElementById("feels").textContent =
-      Math.round(weather.apparent_temperature) + "°C";
-
-    document.getElementById("dayStatus").textContent =
-      weather.is_day === 1
-        ? "☀️ Det er dag i Hammel"
-        : "🌙 Det er nat i Hammel";
-
-    updated.textContent =
-      "Senest opdateret: " +
-      new Date().toLocaleTimeString("da-DK", {
-        timeZone: TIMEZONE
-      });
-
-  } catch (error) {
-    updated.textContent =
-      "Kunne ikke hente vejret. Prøv igen.";
-  }
-}
-
-// SUNRISE AND SUNSET
-
-async function getSunData() {
-  const url =
-    "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=" + LAT +
-    "&longitude=" + LON +
-    "&daily=sunrise,sunset,daylight_duration" +
-    "&timezone=Europe%2FCopenhagen" +
-    "&forecast_days=7";
-
-  try {
-    const response = await fetch(url);
-
-    if (!response.ok) throw new Error("Sun data error");
-
-    const data = await response.json();
-    const daily = data.daily;
-
-    const today = daily.time.findIndex(date => {
-      return date === new Intl.DateTimeFormat("en-CA", {
-        timeZone: TIMEZONE,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).format(new Date());
-    });
-
-    if (today === -1) throw new Error("No today's solar data");
-
-    document.getElementById("sunrise").textContent =
-      formatTime(daily.sunrise[today]);
-
-    document.getElementById("sunset").textContent =
-      formatTime(daily.sunset[today]);
-
-    document.getElementById("daylight").textContent =
-      formatDuration(daily.daylight_duration[today]);
-
-  } catch (error) {
-    document.getElementById("sunrise").textContent = "--:--";
-    document.getElementById("sunset").textContent = "--:--";
-    document.getElementById("daylight").textContent = "Fejl";
-  }
-}
-
-// 7 DAY FORECAST
-
-async function getForecast() {
-  const box = document.getElementById("forecast");
-
-  box.textContent = "Henter vejrudsigt...";
-
-  const url =
-    "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=" + LAT +
-    "&longitude=" + LON +
-    "&daily=weather_code,temperature_2m_max," +
-    "temperature_2m_min,precipitation_probability_max" +
-    "&timezone=Europe%2FCopenhagen" +
-    "&forecast_days=7";
-
-  try {
-    const response = await fetch(url);
-
-    if (!response.ok) throw new Error("Forecast error");
-
-    const data = await response.json();
+    const c = data.current;
     const d = data.daily;
 
-    box.innerHTML = d.time.map((date, i) => {
-      const day = new Date(date + "T12:00:00")
-        .toLocaleDateString("da-DK", {
-          weekday: "short"
-        });
+    document.getElementById("temperature").textContent =
+      Math.round(c.temperature_2m)+"°C";
 
-      const info = weatherInfo(d.weather_code[i]);
+    document.getElementById("weatherDescription").textContent =
+      weatherCodes[c.weather_code] || "Vejrdata";
 
-      const max = Math.round(d.temperature_2m_max[i]);
-      const min = Math.round(d.temperature_2m_min[i]);
+    document.getElementById("feels").textContent =
+      Math.round(c.apparent_temperature)+"°C";
 
-      const rain =
-        d.precipitation_probability_max[i] ?? "--";
+    document.getElementById("humidity").textContent =
+      c.relative_humidity_2m+"%";
 
-      return `
+    document.getElementById("wind").textContent =
+      Math.round(c.wind_speed_10m)+" km/t";
+
+    const today = new Date().toLocaleDateString("en-CA",{
+      timeZone:TIMEZONE
+    });
+
+    const index = d.time.indexOf(today);
+    const i = index >= 0 ? index : 0;
+
+    const sunrise = new Date(d.sunrise[i]);
+    const sunset = new Date(d.sunset[i]);
+
+    const formatTime = date => date.toLocaleTimeString("da-DK",{
+      timeZone:TIMEZONE,
+      hour:"2-digit",
+      minute:"2-digit"
+    });
+
+    document.getElementById("sunrise").textContent =
+      formatTime(sunrise);
+
+    document.getElementById("sunset").textContent =
+      formatTime(sunset);
+
+    const minutes = Math.round((sunset-sunrise)/60000);
+    document.getElementById("daylight").textContent =
+      Math.floor(minutes/60)+" t "+(minutes%60)+" min";
+
+    document.getElementById("forecast").innerHTML =
+      d.time.map((day,index)=>`
         <div class="forecast-day">
-          <div>${day}</div>
-          <div class="icon">${info[0]}</div>
-          <div class="description">${info[1]}</div>
-          <div class="temps">
-            <strong>${max}°</strong>
-            <span style="color:#9eafc9">${min}°</span>
-          </div>
-          <div class="rain">💧 ${rain}%</div>
+          <strong>${new Date(day+"T12:00:00").toLocaleDateString(
+            "da-DK",{weekday:"short",day:"numeric"}
+          )}</strong>
+          <p>${weatherCodes[d.weather_code[index]] || "Vejr"}</p>
+          <strong>${Math.round(d.temperature_2m_max[index])}°</strong>
+          <div class="muted">${Math.round(d.temperature_2m_min[index])}°</div>
         </div>
-      `;
-    }).join("");
+      `).join("");
 
-  } catch (error) {
-    box.textContent =
-      "Kunne ikke hente vejrudsigten. Prøv igen.";
+    status.textContent = "Hammel, Danmark · Opdateret nu";
+  }catch(error){
+    status.textContent = "Kunne ikke hente vejret. Prøv igen senere.";
+    document.getElementById("forecast").textContent = "Vejrudsigt ikke tilgængelig.";
   }
 }
 
-// REFRESH ALL
+loadWeather();
+setInterval(loadWeather,600000);
 
-function refreshAll() {
-  getWeather();
-  getForecast();
-  getSunData();
+// KALENDER
+let events = [];
+
+try{
+  events = JSON.parse(localStorage.getItem("dashboardEvents") || "[]");
+  if(!Array.isArray(events)) events=[];
+}catch(error){
+  events=[];
 }
 
-// START
+function saveEvents(){
+  localStorage.setItem("dashboardEvents",JSON.stringify(events));
+}
 
-updateClock();
+function addEvent(){
+  const name = document.getElementById("eventName").value.trim();
+  const date = document.getElementById("eventDate").value;
 
-setInterval(updateClock, 1000);
+  if(!name || !date){
+    alert("Skriv både begivenhed og dato.");
+    return;
+  }
 
-refreshAll();
+  events.push({
+    id:Date.now(),
+    name:name,
+    date:date
+  });
 
-setInterval(refreshAll, 600000);
+  saveEvents();
+  document.getElementById("eventName").value="";
+  document.getElementById("eventDate").value="";
+  renderEvents();
+}
+
+function deleteEvent(id){
+  events = events.filter(event=>event.id!==id);
+  saveEvents();
+  renderEvents();
+}
+
+function renderEvents(){
+  const list = document.getElementById("events");
+
+  events.sort((a,b)=>a.date.localeCompare(b.date));
+
+  if(events.length===0){
+    list.innerHTML='<p class="muted">Ingen begivenheder endnu.</p>';
+    return;
+  }
+
+  list.innerHTML=events.map(event=>`
+    <div class="event">
+      <strong>${escapeHTML(event.name)}</strong>
+      <div class="muted">${escapeHTML(event.date)}</div>
+      <button onclick="deleteEvent(${Number(event.id)})">Slet</button>
+      <div style="clear:both"></div>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+renderEvents();
+
+// NYHEDER
+async function loadNews(){
+  const list = document.getElementById("newsList");
+  list.textContent = "Henter nyheder...";
+
+  const rss = "https://www.dr.dk/nyheder/service/feeds/allenyheder";
+  const url = "https://api.rss2json.com/v1/api.json?rss_url="+
+    encodeURIComponent(rss);
+
+  try{
+    const response = await fetch(url);
+    if(!response.ok) throw new Error("Nyheder kunne ikke hentes");
+
+    const data = await response.json();
+    if(data.status!=="ok" || !data.items?.length){
+      throw new Error("Ingen nyheder fundet");
+    }
+
+    list.innerHTML=data.items.slice(0,8).map(item=>`
+      <div class="news">
+        <strong>${escapeHTML(item.title)}</strong>
+        <p class="muted">${escapeHTML(
+          (item.description || "").replace(/<[^>]*>/g,"").slice(0,150)
+        )}</p>
+        <a href="${safeURL(item.link)}" target="_blank"
+           rel="noopener noreferrer" style="color:#75aaff">
+          Læs nyheden →
+        </a>
+      </div>
+    `).join("");
+  }catch(error){
+    list.textContent =
+      "Nyhederne kunne ikke hentes lige nu. Prøv igen senere.";
+  }
+}
+
+function safeURL(value){
+  try{
+    const url = new URL(value);
+    return url.protocol==="https:" ? url.href : "#";
+  }catch(error){
+    return "#";
+  }
+}
+
+loadNews();
+
+// MUSIK
+const musicFile = document.getElementById("musicFile");
+const player = document.getElementById("audioPlayer");
+let currentMusicURL = null;
+
+musicFile.addEventListener("change",()=>{
+  const file = musicFile.files[0];
+  if(!file) return;
+
+  if(currentMusicURL) URL.revokeObjectURL(currentMusicURL);
+
+  currentMusicURL=URL.createObjectURL(file);
+  player.src=currentMusicURL;
+  document.getElementById("musicName").textContent=file.name;
+  player.play().catch(()=>{});
+});
 
 </script>
 </body>

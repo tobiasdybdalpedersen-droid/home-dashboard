@@ -3,480 +3,330 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mit Dashboard</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  padding:20px;
-  background:#101522;
-  color:#fff;
-  font-family:Arial,sans-serif;
-}
-header{
-  text-align:center;
-  padding:20px;
-}
-h1{font-size:32px;margin:5px}
+body{margin:0;padding:20px;background:#101522;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:20px}
+h1{font-size:32px}
 #clock{font-size:42px;font-weight:bold}
-#date{color:#aab5ca;margin-top:8px}
-.container{
-  max-width:1100px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:18px;
-}
-.card{
-  background:#1b2435;
-  border:1px solid #303d55;
-  border-radius:17px;
-  padding:20px;
-  min-width:0;
-}
+#date,.muted{color:#aab5ca}
+.container{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:#1b2435;border:1px solid #303d55;border-radius:17px;padding:20px;min-width:0}
 .card h2{margin-top:0;font-size:20px}
 .big{font-size:34px;font-weight:bold}
-.muted{color:#aab5ca}
-button{
-  background:#4d8cff;
-  color:white;
-  border:0;
-  padding:11px 15px;
-  border-radius:9px;
-  cursor:pointer;
-  margin-top:8px;
-}
-button:hover{background:#3474e5}
-input{
-  background:#111a29;
-  color:white;
-  border:1px solid #3c4b65;
-  padding:11px;
-  border-radius:8px;
-  width:100%;
-  margin:5px 0;
-}
-.event,.news,.world{
-  padding:12px;
-  margin-top:10px;
-  background:#263249;
-  border-radius:10px;
-}
+button,select{background:#4d8cff;color:white;border:0;padding:11px 15px;border-radius:9px;cursor:pointer;margin-top:8px}
+select{width:100%;background:#263249}
+input{background:#111a29;color:white;border:1px solid #3c4b65;padding:11px;border-radius:8px;width:100%;margin:5px 0}
+.event,.news,.world,.weather-box{padding:12px;margin-top:10px;background:#263249;border-radius:10px}
 .event button{float:right;margin:0;padding:6px 9px}
-.weather-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-  margin-top:15px;
-}
-.weather-box{
-  background:#263249;
-  padding:13px;
-  border-radius:10px;
-}
-.forecast{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  margin-top:15px;
-}
-.forecast-day{
-  background:#263249;
-  border-radius:10px;
-  padding:12px;
-  min-width:105px;
-  text-align:center;
-}
 .world span{float:right;font-weight:bold}
+.weather-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.forecast{display:flex;gap:8px;overflow-x:auto;margin-top:15px}
+.forecast-day{background:#263249;border-radius:10px;padding:12px;min-width:105px;text-align:center}
 audio{width:100%;margin-top:15px}
+.station{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#263249;border-radius:10px;margin-top:8px}
+.station button{margin:0}
 footer{text-align:center;color:#8492aa;padding:30px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>Mit Dashboard</h1>
-  <div id="clock">00:00:00</div>
-  <div id="date"></div>
-  <p class="muted">Velkommen til dit dashboard</p>
+<h1>Mit Dashboard</h1>
+<div id="clock">00:00:00</div>
+<div id="date"></div>
+<p class="muted">Velkommen til dit dashboard</p>
 </header>
 
 <main class="container">
 
-  <section class="card">
-    <h2>🌤️ Vejret i Hammel</h2>
-    <div id="weatherStatus" class="muted">Henter vejret...</div>
-    <div class="big" id="temperature">--°C</div>
-    <div id="weatherDescription" class="muted">Indlæser...</div>
+<section class="card">
+<h2>🌤️ Vejret i Hammel</h2>
+<div id="weatherStatus" class="muted">Henter vejret...</div>
+<div class="big" id="temperature">--°C</div>
+<div id="weatherDescription" class="muted">Indlæser...</div>
+<div class="weather-grid">
+<div class="weather-box">Føles som<br><strong id="feels">--°C</strong></div>
+<div class="weather-box">Luftfugtighed<br><strong id="humidity">--%</strong></div>
+<div class="weather-box">Vind<br><strong id="wind">-- km/t</strong></div>
+<div class="weather-box">Solopgang<br><strong id="sunrise">--:--</strong></div>
+<div class="weather-box">Solnedgang<br><strong id="sunset">--:--</strong></div>
+<div class="weather-box">Dagslys<br><strong id="daylight">--</strong></div>
+</div>
+<h3>7-dages vejrudsigt</h3>
+<div class="forecast" id="forecast">Henter...</div>
+</section>
 
-    <div class="weather-grid">
-      <div class="weather-box">
-        <div class="muted">Føles som</div>
-        <strong id="feels">--°C</strong>
-      </div>
-      <div class="weather-box">
-        <div class="muted">Luftfugtighed</div>
-        <strong id="humidity">--%</strong>
-      </div>
-      <div class="weather-box">
-        <div class="muted">Vind</div>
-        <strong id="wind">-- km/t</strong>
-      </div>
-      <div class="weather-box">
-        <div class="muted">Solopgang</div>
-        <strong id="sunrise">--:--</strong>
-      </div>
-      <div class="weather-box">
-        <div class="muted">Solnedgang</div>
-        <strong id="sunset">--:--</strong>
-      </div>
-      <div class="weather-box">
-        <div class="muted">Dagslys</div>
-        <strong id="daylight">--</strong>
-      </div>
-    </div>
+<section class="card">
+<h2>📅 Kalender</h2>
+<p class="muted">Tilføj dine egne begivenheder.</p>
+<input id="eventName" placeholder="Hvad skal du?">
+<input type="date" id="eventDate">
+<button onclick="addEvent()">Tilføj begivenhed</button>
+<div id="events"></div>
+</section>
 
-    <h3>7-dages vejrudsigt</h3>
-    <div class="forecast" id="forecast">Henter...</div>
-  </section>
+<section class="card">
+<h2>📰 Danske nyheder</h2>
+<p class="muted">Seneste nyheder fra DR.</p>
+<div id="newsList">Henter nyheder...</div>
+<button onclick="loadNews()">Opdater nyheder</button>
+</section>
 
-  <section class="card">
-    <h2>📅 Kalender</h2>
-    <p class="muted">Tilføj dine egne begivenheder.</p>
-    <input type="text" id="eventName" placeholder="Hvad skal du?">
-    <input type="date" id="eventDate">
-    <button onclick="addEvent()">Tilføj begivenhed</button>
-    <div id="events"></div>
-  </section>
+<section class="card">
+<h2>📻 Radio</h2>
+<p class="muted" id="radioStatus">Vælg en radiostation.</p>
 
-  <section class="card">
-    <h2>📰 Danske nyheder</h2>
-    <p class="muted">Seneste nyheder fra DR.</p>
-    <div id="newsList">Henter nyheder...</div>
-    <button onclick="loadNews()">Opdater nyheder</button>
-  </section>
+<div class="station">
+<strong>DR P3</strong>
+<button onclick="playRadio('p3')">▶ Afspil</button>
+</div>
+<div class="station">
+<strong>Radio Nova</strong>
+<button onclick="playRadio('nova')">▶ Afspil</button>
+</div>
+<div class="station">
+<strong>POP FM</strong>
+<button onclick="playRadio('pop')">▶ Afspil</button>
+</div>
+<div class="station">
+<strong>Radio Soft</strong>
+<button onclick="playRadio('soft')">▶ Afspil</button>
+</div>
+<div class="station">
+<strong>myROCK</strong>
+<button onclick="playRadio('rock')">▶ Afspil</button>
+</div>
 
-  <section class="card">
-    <h2>🎵 Musikafspiller</h2>
-    <p class="muted">Vælg en musikfil fra din enhed.</p>
-    <input type="file" id="musicFile" accept="audio/*">
-    <div id="musicName" class="muted">Ingen musik valgt</div>
-    <audio id="audioPlayer" controls></audio>
-    <button onclick="document.getElementById('musicFile').click()">Vælg musik</button>
-  </section>
+<audio id="radioPlayer" controls></audio>
+<button onclick="stopRadio()">⏹ Stop radio</button>
+</section>
 
-  <section class="card">
-    <h2>🌍 Verdensur</h2>
-    <div class="world">🇩🇰 Danmark <span id="denmark">--:--:--</span></div>
-    <div class="world">🇺🇸 New York <span id="newyork">--:--:--</span></div>
-    <div class="world">🇯🇵 Japan <span id="japan">--:--:--</span></div>
-    <div class="world">🇬🇧 London <span id="london">--:--:--</span></div>
-  </section>
+<section class="card">
+<h2>🌍 Verdensur</h2>
+<div class="world">🇩🇰 Danmark <span id="denmark">--:--:--</span></div>
+<div class="world">🇺🇸 New York <span id="newyork">--:--:--</span></div>
+<div class="world">🇯🇵 Japan <span id="japan">--:--:--</span></div>
+<div class="world">🇬🇧 London <span id="london">--:--:--</span></div>
+</section>
 
 </main>
 
-<footer>
-  Mit Dashboard · Vejr for Hammel
-</footer>
+<footer>Mit Dashboard · Hammel, Danmark</footer>
 
 <script>
-const TIMEZONE = "Europe/Copenhagen";
-const LAT = 56.257;
-const LON = 9.863;
+const TIMEZONE="Europe/Copenhagen";
+const LAT=56.257;
+const LON=9.863;
 
 // UR OG DATO
 function updateClock(){
-  const now = new Date();
-
-  document.getElementById("clock").textContent =
-    new Intl.DateTimeFormat("da-DK",{
-      timeZone:TIMEZONE,
-      hour:"2-digit",
-      minute:"2-digit",
-      second:"2-digit"
-    }).format(now);
-
-  document.getElementById("date").textContent =
-    new Intl.DateTimeFormat("da-DK",{
-      timeZone:TIMEZONE,
-      weekday:"long",
-      day:"numeric",
-      month:"long",
-      year:"numeric"
-    }).format(now);
+ const now=new Date();
+ document.getElementById("clock").textContent=
+ new Intl.DateTimeFormat("da-DK",{timeZone:TIMEZONE,hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);
+ document.getElementById("date").textContent=
+ new Intl.DateTimeFormat("da-DK",{timeZone:TIMEZONE,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
 }
 updateClock();
 setInterval(updateClock,1000);
 
 // VERDENSUR
 function updateWorldClock(){
-  const clocks = [
-    ["denmark","Europe/Copenhagen"],
-    ["newyork","America/New_York"],
-    ["japan","Asia/Tokyo"],
-    ["london","Europe/London"]
-  ];
-
-  clocks.forEach(([id,zone])=>{
-    document.getElementById(id).textContent =
-      new Intl.DateTimeFormat("da-DK",{
-        timeZone:zone,
-        hour:"2-digit",
-        minute:"2-digit",
-        second:"2-digit"
-      }).format(new Date());
-  });
+ const clocks=[
+ ["denmark","Europe/Copenhagen"],
+ ["newyork","America/New_York"],
+ ["japan","Asia/Tokyo"],
+ ["london","Europe/London"]
+ ];
+ clocks.forEach(([id,zone])=>{
+ document.getElementById(id).textContent=
+ new Intl.DateTimeFormat("da-DK",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date());
+ });
 }
 updateWorldClock();
 setInterval(updateWorldClock,1000);
 
 // VEJR
-const weatherCodes = {
-  0:"Klart vejr ☀️",
-  1:"Overvejende klart 🌤️",
-  2:"Delvist skyet ⛅",
-  3:"Overskyet ☁️",
-  45:"Tåge 🌫️",
-  48:"Rimtåge 🌫️",
-  51:"Let støvregn 🌦️",
-  53:"Støvregn 🌦️",
-  55:"Kraftig støvregn 🌧️",
-  61:"Let regn 🌧️",
-  63:"Regn 🌧️",
-  65:"Kraftig regn 🌧️",
-  71:"Let sne ❄️",
-  73:"Sne ❄️",
-  75:"Kraftig sne ❄️",
-  80:"Regnbyger 🌦️",
-  81:"Regnbyger 🌧️",
-  82:"Kraftige regnbyger 🌧️",
-  95:"Tordenvejr ⛈️",
-  96:"Torden og hagl ⛈️",
-  99:"Kraftigt tordenvejr ⛈️"
+const weatherCodes={
+ 0:"Klart vejr ☀️",1:"Overvejende klart 🌤️",2:"Delvist skyet ⛅",
+ 3:"Overskyet ☁️",45:"Tåge 🌫️",48:"Rimtåge 🌫️",
+ 51:"Let støvregn 🌦️",53:"Støvregn 🌦️",55:"Kraftig støvregn 🌧️",
+ 61:"Let regn 🌧️",63:"Regn 🌧️",65:"Kraftig regn 🌧️",
+ 71:"Let sne ❄️",73:"Sne ❄️",75:"Kraftig sne ❄️",
+ 80:"Regnbyger 🌦️",81:"Regnbyger 🌧️",82:"Kraftige regnbyger 🌧️",
+ 95:"Tordenvejr ⛈️",96:"Torden og hagl ⛈️",99:"Kraftigt tordenvejr ⛈️"
 };
 
 async function loadWeather(){
-  const status = document.getElementById("weatherStatus");
+ const status=document.getElementById("weatherStatus");
+ try{
+ const url="https://api.open-meteo.com/v1/forecast?latitude="+LAT+
+ "&longitude="+LON+
+ "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m"+
+ "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset"+
+ "&timezone=Europe%2FCopenhagen&forecast_days=7";
+ const response=await fetch(url);
+ if(!response.ok)throw new Error();
+ const data=await response.json();
+ const c=data.current,d=data.daily;
 
-  try{
-    const url =
-      "https://api.open-meteo.com/v1/forecast"+
-      "?latitude="+LAT+
-      "&longitude="+LON+
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m"+
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset"+
-      "&timezone=Europe%2FCopenhagen&forecast_days=7";
+ document.getElementById("temperature").textContent=Math.round(c.temperature_2m)+"°C";
+ document.getElementById("weatherDescription").textContent=weatherCodes[c.weather_code]||"Vejrdata";
+ document.getElementById("feels").textContent=Math.round(c.apparent_temperature)+"°C";
+ document.getElementById("humidity").textContent=c.relative_humidity_2m+"%";
+ document.getElementById("wind").textContent=Math.round(c.wind_speed_10m)+" km/t";
 
-    const response = await fetch(url);
-    if(!response.ok) throw new Error("Vejrdata kunne ikke hentes");
+ const today=new Date().toLocaleDateString("en-CA",{timeZone:TIMEZONE});
+ const found=d.time.indexOf(today);
+ const i=found>=0?found:0;
+ const sunrise=new Date(d.sunrise[i]);
+ const sunset=new Date(d.sunset[i]);
+ const formatTime=date=>date.toLocaleTimeString("da-DK",{timeZone:TIMEZONE,hour:"2-digit",minute:"2-digit"});
 
-    const data = await response.json();
-    const c = data.current;
-    const d = data.daily;
+ document.getElementById("sunrise").textContent=formatTime(sunrise);
+ document.getElementById("sunset").textContent=formatTime(sunset);
+ const minutes=Math.round((sunset-sunrise)/60000);
+ document.getElementById("daylight").textContent=Math.floor(minutes/60)+" t "+(minutes%60)+" min";
 
-    document.getElementById("temperature").textContent =
-      Math.round(c.temperature_2m)+"°C";
+ document.getElementById("forecast").innerHTML=d.time.map((day,index)=>`
+ <div class="forecast-day">
+ <strong>${new Date(day+"T12:00:00").toLocaleDateString("da-DK",{weekday:"short",day:"numeric"})}</strong>
+ <p>${weatherCodes[d.weather_code[index]]||"Vejr"}</p>
+ <strong>${Math.round(d.temperature_2m_max[index])}°</strong>
+ <div class="muted">${Math.round(d.temperature_2m_min[index])}°</div>
+ </div>`).join("");
 
-    document.getElementById("weatherDescription").textContent =
-      weatherCodes[c.weather_code] || "Vejrdata";
-
-    document.getElementById("feels").textContent =
-      Math.round(c.apparent_temperature)+"°C";
-
-    document.getElementById("humidity").textContent =
-      c.relative_humidity_2m+"%";
-
-    document.getElementById("wind").textContent =
-      Math.round(c.wind_speed_10m)+" km/t";
-
-    const today = new Date().toLocaleDateString("en-CA",{
-      timeZone:TIMEZONE
-    });
-
-    const index = d.time.indexOf(today);
-    const i = index >= 0 ? index : 0;
-
-    const sunrise = new Date(d.sunrise[i]);
-    const sunset = new Date(d.sunset[i]);
-
-    const formatTime = date => date.toLocaleTimeString("da-DK",{
-      timeZone:TIMEZONE,
-      hour:"2-digit",
-      minute:"2-digit"
-    });
-
-    document.getElementById("sunrise").textContent =
-      formatTime(sunrise);
-
-    document.getElementById("sunset").textContent =
-      formatTime(sunset);
-
-    const minutes = Math.round((sunset-sunrise)/60000);
-    document.getElementById("daylight").textContent =
-      Math.floor(minutes/60)+" t "+(minutes%60)+" min";
-
-    document.getElementById("forecast").innerHTML =
-      d.time.map((day,index)=>`
-        <div class="forecast-day">
-          <strong>${new Date(day+"T12:00:00").toLocaleDateString(
-            "da-DK",{weekday:"short",day:"numeric"}
-          )}</strong>
-          <p>${weatherCodes[d.weather_code[index]] || "Vejr"}</p>
-          <strong>${Math.round(d.temperature_2m_max[index])}°</strong>
-          <div class="muted">${Math.round(d.temperature_2m_min[index])}°</div>
-        </div>
-      `).join("");
-
-    status.textContent = "Hammel, Danmark · Opdateret nu";
-  }catch(error){
-    status.textContent = "Kunne ikke hente vejret. Prøv igen senere.";
-    document.getElementById("forecast").textContent = "Vejrudsigt ikke tilgængelig.";
-  }
+ status.textContent="Hammel, Danmark · Opdateret nu";
+ }catch(error){
+ status.textContent="Kunne ikke hente vejret.";
+ document.getElementById("forecast").textContent="Vejrudsigt ikke tilgængelig.";
+ }
 }
-
 loadWeather();
 setInterval(loadWeather,600000);
 
 // KALENDER
-let events = [];
-
+let events=[];
 try{
-  events = JSON.parse(localStorage.getItem("dashboardEvents") || "[]");
-  if(!Array.isArray(events)) events=[];
-}catch(error){
-  events=[];
-}
+ events=JSON.parse(localStorage.getItem("dashboardEvents")||"[]");
+ if(!Array.isArray(events))events=[];
+}catch(error){events=[];}
 
 function saveEvents(){
-  localStorage.setItem("dashboardEvents",JSON.stringify(events));
+ localStorage.setItem("dashboardEvents",JSON.stringify(events));
 }
-
-function addEvent(){
-  const name = document.getElementById("eventName").value.trim();
-  const date = document.getElementById("eventDate").value;
-
-  if(!name || !date){
-    alert("Skriv både begivenhed og dato.");
-    return;
-  }
-
-  events.push({
-    id:Date.now(),
-    name:name,
-    date:date
-  });
-
-  saveEvents();
-  document.getElementById("eventName").value="";
-  document.getElementById("eventDate").value="";
-  renderEvents();
-}
-
-function deleteEvent(id){
-  events = events.filter(event=>event.id!==id);
-  saveEvents();
-  renderEvents();
-}
-
-function renderEvents(){
-  const list = document.getElementById("events");
-
-  events.sort((a,b)=>a.date.localeCompare(b.date));
-
-  if(events.length===0){
-    list.innerHTML='<p class="muted">Ingen begivenheder endnu.</p>';
-    return;
-  }
-
-  list.innerHTML=events.map(event=>`
-    <div class="event">
-      <strong>${escapeHTML(event.name)}</strong>
-      <div class="muted">${escapeHTML(event.date)}</div>
-      <button onclick="deleteEvent(${Number(event.id)})">Slet</button>
-      <div style="clear:both"></div>
-    </div>
-  `).join("");
-}
-
 function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+ return String(value).replace(/[&<>"']/g,char=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
 }
-
+function addEvent(){
+ const name=document.getElementById("eventName").value.trim();
+ const date=document.getElementById("eventDate").value;
+ if(!name||!date){alert("Skriv både begivenhed og dato.");return;}
+ events.push({id:Date.now(),name,date});
+ saveEvents();
+ document.getElementById("eventName").value="";
+ document.getElementById("eventDate").value="";
+ renderEvents();
+}
+function deleteEvent(id){
+ events=events.filter(event=>event.id!==id);
+ saveEvents();
+ renderEvents();
+}
+function renderEvents(){
+ const list=document.getElementById("events");
+ events.sort((a,b)=>a.date.localeCompare(b.date));
+ if(events.length===0){
+ list.innerHTML='<p class="muted">Ingen begivenheder endnu.</p>';
+ return;
+ }
+ list.innerHTML=events.map(event=>`
+ <div class="event">
+ <strong>${escapeHTML(event.name)}</strong>
+ <div class="muted">${escapeHTML(event.date)}</div>
+ <button onclick="deleteEvent(${Number(event.id)})">Slet</button>
+ <div style="clear:both"></div>
+ </div>`).join("");
+}
 renderEvents();
 
 // NYHEDER
 async function loadNews(){
-  const list = document.getElementById("newsList");
-  list.textContent = "Henter nyheder...";
-
-  const rss = "https://www.dr.dk/nyheder/service/feeds/allenyheder";
-  const url = "https://api.rss2json.com/v1/api.json?rss_url="+
-    encodeURIComponent(rss);
-
-  try{
-    const response = await fetch(url);
-    if(!response.ok) throw new Error("Nyheder kunne ikke hentes");
-
-    const data = await response.json();
-    if(data.status!=="ok" || !data.items?.length){
-      throw new Error("Ingen nyheder fundet");
-    }
-
-    list.innerHTML=data.items.slice(0,8).map(item=>`
-      <div class="news">
-        <strong>${escapeHTML(item.title)}</strong>
-        <p class="muted">${escapeHTML(
-          (item.description || "").replace(/<[^>]*>/g,"").slice(0,150)
-        )}</p>
-        <a href="${safeURL(item.link)}" target="_blank"
-           rel="noopener noreferrer" style="color:#75aaff">
-          Læs nyheden →
-        </a>
-      </div>
-    `).join("");
-  }catch(error){
-    list.textContent =
-      "Nyhederne kunne ikke hentes lige nu. Prøv igen senere.";
-  }
+ const list=document.getElementById("newsList");
+ list.textContent="Henter nyheder...";
+ const rss="https://www.dr.dk/nyheder/service/feeds/allenyheder";
+ const url="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss);
+ try{
+ const response=await fetch(url);
+ if(!response.ok)throw new Error();
+ const data=await response.json();
+ if(data.status!=="ok"||!data.items?.length)throw new Error();
+ list.innerHTML=data.items.slice(0,8).map(item=>`
+ <div class="news">
+ <strong>${escapeHTML(item.title)}</strong>
+ <p class="muted">${escapeHTML((item.description||"").replace(/<[^>]*>/g,"").slice(0,150))}</p>
+ <a href="${safeURL(item.link)}" target="_blank" rel="noopener noreferrer" style="color:#75aaff">Læs nyheden →</a>
+ </div>`).join("");
+ }catch(error){
+ list.textContent="Nyhederne kunne ikke hentes lige nu.";
+ }
 }
-
 function safeURL(value){
-  try{
-    const url = new URL(value);
-    return url.protocol==="https:" ? url.href : "#";
-  }catch(error){
-    return "#";
-  }
+ try{
+ const url=new URL(value);
+ return url.protocol==="https:"?url.href:"#";
+ }catch(error){return "#";}
 }
-
 loadNews();
 
-// MUSIK
-const musicFile = document.getElementById("musicFile");
-const player = document.getElementById("audioPlayer");
-let currentMusicURL = null;
+// RADIO
+const stations={
+ p3:{
+ name:"DR P3",
+ url:"https://live-icy.dr.dk/A/A27L.mp3"
+ },
+ nova:{
+ name:"Radio Nova",
+ url:"https://live-bauerdk.sharp-stream.com/nova_dk_mp3"
+ },
+ pop:{
+ name:"POP FM",
+ url:"https://live-bauerdk.sharp-stream.com/popfm_dk_mp3"
+ },
+ soft:{
+ name:"Radio Soft",
+ url:"https://live-bauerdk.sharp-stream.com/radiosoft_dk_mp3"
+ },
+ rock:{
+ name:"myROCK",
+ url:"https://live-bauerdk.sharp-stream.com/myrock_dk_mp3"
+ }
+};
 
-musicFile.addEventListener("change",()=>{
-  const file = musicFile.files[0];
-  if(!file) return;
+const radioPlayer=document.getElementById("radioPlayer");
 
-  if(currentMusicURL) URL.revokeObjectURL(currentMusicURL);
-
-  currentMusicURL=URL.createObjectURL(file);
-  player.src=currentMusicURL;
-  document.getElementById("musicName").textContent=file.name;
-  player.play().catch(()=>{});
-});
-
+function playRadio(station){
+ const selected=stations[station];
+ if(!selected)return;
+ radioPlayer.src=selected.url;
+ document.getElementById("radioStatus").textContent="Indlæser "+selected.name+"...";
+ radioPlayer.play().then(()=>{
+ document.getElementById("radioStatus").textContent="Spiller nu: "+selected.name;
+ }).catch(()=>{
+ document.getElementById("radioStatus").textContent=
+ "Kunne ikke starte "+selected.name+". Prøv igen.";
+ });
+}
+function stopRadio(){
+ radioPlayer.pause();
+ radioPlayer.removeAttribute("src");
+ radioPlayer.load();
+ document.getElementById("radioStatus").textContent="Radio stoppet.";
+}
 </script>
 </body>
 </html>

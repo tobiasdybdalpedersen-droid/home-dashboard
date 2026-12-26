@@ -4,10 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1a">
 <title>Home Dashboard</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -21,7 +24,7 @@ body {
 }
 
 .container {
-  max-width: 950px;
+  max-width: 1000px;
   margin: auto;
 }
 
@@ -30,10 +33,18 @@ header {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 35px;
+  gap: 12px;
 }
 
-h1 { font-size: 25px; margin: 0; }
-.subtitle { color: #9eafc9; margin-top: 7px; }
+h1 {
+  font-size: 27px;
+  margin: 0;
+}
+
+.subtitle {
+  color: #9eafc9;
+  margin-top: 7px;
+}
 
 .status {
   color: #68e6a3;
@@ -54,7 +65,9 @@ h1 { font-size: 25px; margin: 0; }
   box-shadow: 0 15px 40px #0003;
 }
 
-.wide { grid-column: span 2; }
+.wide {
+  grid-column: span 2;
+}
 
 .label {
   color: #a7b7d1;
@@ -68,9 +81,12 @@ h1 { font-size: 25px; margin: 0; }
   font-weight: bold;
   margin: 15px 0;
   letter-spacing: -3px;
+  font-variant-numeric: tabular-nums;
 }
 
-.date { color: #a7b7d1; }
+.date {
+  color: #a7b7d1;
+}
 
 .temperature {
   font-size: 65px;
@@ -78,7 +94,9 @@ h1 { font-size: 25px; margin: 0; }
   margin: 12px 0;
 }
 
-.weather-icon { font-size: 45px; }
+.weather-icon {
+  font-size: 45px;
+}
 
 .details {
   display: flex;
@@ -106,7 +124,46 @@ button {
   font-size: 14px;
 }
 
-button:hover { background: #5590ff; }
+button:hover {
+  background: #5590ff;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.forecast-day {
+  background: rgba(255,255,255,.06);
+  padding: 14px 5px;
+  border-radius: 14px;
+  text-align: center;
+  min-width: 0;
+}
+
+.forecast-day .icon {
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+.forecast-day .description {
+  font-size: 11px;
+  color: #a7b7d1;
+  min-height: 27px;
+}
+
+.forecast-day .temps {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.forecast-day .rain {
+  font-size: 11px;
+  color: #8ebcff;
+  margin-top: 8px;
+}
 
 footer {
   text-align: center;
@@ -115,11 +172,30 @@ footer {
   font-size: 12px;
 }
 
-@media(max-width: 550px) {
-  body { padding: 16px; }
-  .grid { grid-template-columns: 1fr; }
-  .wide { grid-column: span 1; }
-  header { gap: 10px; }
+@media(max-width: 700px) {
+  body {
+    padding: 16px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: span 1;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header {
+    align-items: flex-start;
+  }
+
+  .details {
+    gap: 20px;
+  }
 }
 </style>
 </head>
@@ -137,48 +213,71 @@ footer {
 
 <div class="grid">
 
+  <!-- CLOCK -->
   <section class="card wide">
     <div class="label">🕒 Lokal tid</div>
     <div class="time" id="clock">--:--:--</div>
     <div class="date" id="date">Indlæser dato...</div>
   </section>
 
+  <!-- WEATHER -->
   <section class="card wide">
-    <div class="label">🌤️ Vejret i hammel</div>
+    <div class="label">🌤️ Vejret i Herning</div>
+
     <div class="weather-icon" id="weatherIcon">⏳</div>
     <div class="temperature" id="temperature">--°C</div>
     <div id="weatherText">Henter vejr...</div>
 
     <div class="details">
+
       <div class="detail">
         💧 Luftfugtighed
         <strong id="humidity">--%</strong>
       </div>
+
       <div class="detail">
         🌬️ Vind
         <strong id="wind">-- km/t</strong>
       </div>
+
       <div class="detail">
         🌡️ Føles som
         <strong id="feels">--°C</strong>
       </div>
+
     </div>
 
-    <button onclick="getWeather()">↻ Opdater vejr</button>
+    <button onclick="refreshAll()">↻ Opdater alt</button>
+
     <div class="subtitle" id="updated" style="margin-top:12px">
       Venter på vejrdata...
     </div>
   </section>
 
+  <!-- DATE -->
   <section class="card">
     <div class="label">📅 Dato</div>
-    <div id="day" style="font-size:25px;margin-top:15px">--</div>
+    <div id="day" style="font-size:25px;margin-top:15px">
+      --
+    </div>
   </section>
 
+  <!-- LOCATION -->
   <section class="card">
     <div class="label">📍 Placering</div>
-    <div style="font-size:25px;margin-top:15px">Herning</div>
+    <div style="font-size:25px;margin-top:15px">
+      Herning
+    </div>
     <div class="subtitle">Danmark 🇩🇰</div>
+  </section>
+
+  <!-- FORECAST -->
+  <section class="card wide">
+    <div class="label">📅 Vejrudsigt – 7 dage</div>
+
+    <div class="forecast-grid" id="forecast">
+      Henter vejrudsigt...
+    </div>
   </section>
 
 </div>
@@ -186,9 +285,13 @@ footer {
 <footer>
   Home Dashboard · Vejrdata fra Open-Meteo
 </footer>
+
 </div>
 
 <script>
+
+// CLOCK
+
 function updateClock() {
   const now = new Date();
 
@@ -212,6 +315,8 @@ function updateClock() {
     });
 }
 
+// WEATHER ICONS
+
 function weatherInfo(code) {
   if (code === 0) return ["☀️", "Klart vejr"];
   if (code <= 2) return ["🌤️", "Delvist skyet"];
@@ -226,8 +331,11 @@ function weatherInfo(code) {
   return ["🌤️", "Ukendt vejr"];
 }
 
+// CURRENT WEATHER
+
 async function getWeather() {
   const updated = document.getElementById("updated");
+
   updated.textContent = "Henter vejrdata...";
 
   const url =
@@ -239,7 +347,10 @@ async function getWeather() {
 
   try {
     const response = await fetch(url);
-    if (!response.ok) throw new Error("Vejrserver fejl");
+
+    if (!response.ok) {
+      throw new Error("Vejrserver fejl");
+    }
 
     const data = await response.json();
     const weather = data.current;
@@ -248,8 +359,11 @@ async function getWeather() {
     document.getElementById("temperature").textContent =
       Math.round(weather.temperature_2m) + "°C";
 
-    document.getElementById("weatherIcon").textContent = info[0];
-    document.getElementById("weatherText").textContent = info[1];
+    document.getElementById("weatherIcon").textContent =
+      info[0];
+
+    document.getElementById("weatherText").textContent =
+      info[1];
 
     document.getElementById("humidity").textContent =
       weather.relative_humidity_2m + "%";
@@ -270,11 +384,85 @@ async function getWeather() {
   }
 }
 
+// 7 DAY FORECAST
+
+async function getForecast() {
+  const box = document.getElementById("forecast");
+
+  box.textContent = "Henter vejrudsigt...";
+
+  const url =
+    "https://api.open-meteo.com/v1/forecast" +
+    "?latitude=56.139&longitude=8.973" +
+    "&daily=weather_code,temperature_2m_max," +
+    "temperature_2m_min,precipitation_probability_max" +
+    "&timezone=Europe%2FCopenhagen&forecast_days=7";
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Forecast error");
+    }
+
+    const data = await response.json();
+    const d = data.daily;
+
+    box.innerHTML = d.time.map((date, i) => {
+      const day = new Date(date + "T12:00:00")
+        .toLocaleDateString("da-DK", {
+          weekday: "short"
+        });
+
+      const info = weatherInfo(d.weather_code[i]);
+
+      const max = Math.round(d.temperature_2m_max[i]);
+      const min = Math.round(d.temperature_2m_min[i]);
+
+      const rain =
+        d.precipitation_probability_max[i] ?? "--";
+
+      return `
+        <div class="forecast-day">
+
+          <div>${day}</div>
+
+          <div class="icon">${info[0]}</div>
+
+          <div class="description">${info[1]}</div>
+
+          <div class="temps">
+            <strong>${max}°</strong>
+            <span style="color:#9eafc9">${min}°</span>
+          </div>
+
+          <div class="rain">
+            💧 ${rain}%
+          </div>
+
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    box.textContent =
+      "Kunne ikke hente vejrudsigten. Prøv igen.";
+  }
+}
+
+// REFRESH
+
+function refreshAll() {
+  getWeather();
+  getForecast();
+}
+
 updateClock();
 setInterval(updateClock, 1000);
 
-getWeather();
-setInterval(getWeather, 600000);
+refreshAll();
+setInterval(refreshAll, 600000);
+
 </script>
 </body>
 </html>
